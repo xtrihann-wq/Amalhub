@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmalHub - Platform Donasi & Zakat Digital Transparan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel Warna Modern */
+        :root {
+            --primary-color: #059669; 
+            --primary-hover: #047857;
+            --secondary-color: #fbbf24; 
+            --bg-light: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border-light: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--card-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary-color); }
+        .logo span { color: var(--secondary-color); }
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-weight: 600; transition: color 0.3s; font-size: 14px;}
+        nav a:hover { color: var(--primary-color); }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.8)), url('https://images.unsplash.com/photo-1593113514676-5fa33682923f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+        .hero h1 { font-size: 42px; margin-bottom: 20px; font-weight: 800; }
+        .hero p { font-size: 18px; max-width: 700px; margin: 0 auto 30px auto; color: #cbd5e1; }
+        .btn-main {
+            background-color: var(--primary-color); color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-size: 16px; font-weight: 700; border: none; cursor: pointer; transition: background 0.3s;
+        }
+        .btn-main:hover { background-color: var(--primary-hover); }
+
+        /* General Section Layout */
+        .section-container { padding: 60px 5%; }
+        .section-title { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 10px; color: var(--text-main); }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 16px; }
+
+        /* Grid Program */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card-img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-title { font-size: 18px; font-weight: 700; margin: 0 0 10px 0; }
+        .progress-container { background-color: var(--border-light); height: 8px; border-radius: 10px; margin: 15px 0 10px 0; overflow: hidden; }
+        .progress-bar { background-color: var(--primary-color); height: 100%; border-radius: 10px; }
+        .btn-donate { display: block; text-align: center; background-color: var(--primary-color); color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; width: 100%; font-size: 16px;}
+        
+        /* Spesifik Kartu Zakat */
+        .zakat-card { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #bbf7d0; text-align: center; padding: 30px 20px;}
+        .zakat-icon { font-size: 40px; margin-bottom: 15px; }
+
+        /* Seksi Tim Pencetus */
+        .team-section { background-color: white; padding: 60px 5%; text-align: center; }
+        .team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 40px; }
+        .team-member { width: 200px; }
+        .team-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--border-light); margin-bottom: 15px; }
+        .team-name { font-weight: 800; font-size: 16px; color: var(--text-main); margin-bottom: 5px; }
+        .team-role { font-size: 13px; color: var(--primary-color); font-weight: 600; }
+
+        /* Kalkulator Zakat */
+        .kalkulator-box { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-top: 5px solid var(--primary-color); }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+        .input-group input { width: 90%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 16px; font-family: inherit; }
+
+        /* MODAL (POPUP) DONASI & PEMBAYARAN */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
+        .modal-content { background-color: #fff; margin: 5% auto; padding: 30px; border-radius: 16px; width: 90%; max-width: 500px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: modalSlide 0.4s ease; }
+        @keyframes modalSlide { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; }
+        .close-btn:hover { color: #333; }
+        
+        .nominal-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .btn-nominal { background: var(--bg-light); border: 1px solid var(--border-light); padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--text-main); }
+        .btn-nominal:hover, .btn-nominal.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+        
+        .custom-nominal { width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 18px; font-weight: bold; margin-bottom: 20px; box-sizing: border-box;}
+        
+        .payment-info { background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px dashed #cbd5e1; margin-bottom: 20px; text-align: left; font-size: 14px;}
+        .bank-list { list-style: none; padding: 0; margin: 10px 0; }
+        .bank-list li { margin-bottom: 10px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px;}
+        .salin-btn { background: #e2e8f0; border: none; padding: 5px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; font-weight: bold;}
+        .qris-box { text-align: center; margin-top: 15px; }
+        .qris-box img { width: 200px; height: 200px; border: 2px solid var(--primary-color); border-radius: 10px; padding: 5px; }
+
+        /* Footer */
+        footer { background-color: #0f172a; color: #94a3b8; padding: 30px 5%; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <header>
+        <div class="logo">Amal<span>Hub</span></div>
+        <nav>
+            <a href="#program">Program Donasi</a>
+            <a href="#zakat">Platform Zakat</a>
+            <a href="#kalkulator">Hitung Zakat</a>
+            <a href="#pencetus">Tim Pencetus</a>
+        </nav>
+    </header>
+
+    <!-- Banner Utama -->
+    <div class="hero">
+        <h1>Satu Langkah Kecil,<br>Dampak Kebaikan Nyata.</h1>
+        <p>Salurkan sedekah dan zakat Anda secara tepat sasaran. Platform yang didesain untuk memudahkan Anda berbagi dengan amanah dan transparan.</p>
+        <button class="btn-main" onclick="document.getElementById('program').scrollIntoView({behavior: 'smooth'})">Lihat Program Kebaikan</button>
+    </div>
+
+    <!-- Platform Zakat -->
+    <div id="zakat" class="section-container" style="background-color: white;">
+        <h2 class="section-title">Platform Layanan Zakat</h2>
+        <p class="section-subtitle">Tunaikan kewajiban rukun Islam Anda. Pilih jenis zakat yang ingin ditunaikan.</p>
+        
+        <div class="grid-3">
+            <div class="card zakat-card">
+                <div class="zakat-icon">💼</div>
+                <h3 class="card-title">Zakat Penghasilan (Profesi)</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Bersihkan harta dari penghasilan rutin bulanan Anda sebesar 2,5%.</p>
+                <button class="btn-donate" onclick="bukaModalDonasi('Zakat Penghasilan')">Tunaikan Zakat</button>
+            </div>
+            <div class="card zakat-card">
+                <div class="zakat-icon">💰</div>
+                <h3 class="card-title">Zakat Maal (Harta)</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Zakat atas simpanan, emas, atau aset yang telah mencapai nishab dan haul (1 tahun).</p>
+                <button class="btn-donate" onclick="bukaModalDonasi('Zakat Maal')">Tunaikan Zakat</button>
+            </div>
+            <div class="card zakat-card">
+                <div class="zakat-icon">🌾</div>
+                <h3 class="card-title">Zakat Fitrah</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Zakat jiwa yang wajib ditunaikan pada bulan Ramadhan sebelum Idul Fitri.</p>
+                <button class="btn-donate" onclick="bukaModalDonasi('Zakat Fitrah')">Tunaikan Zakat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Program Donasi -->
+    <div id="program" class="section-container">
+        <h2 class="section-title">Program Donasi & Sedekah</h2>
+        <p class="section-subtitle">Pilih program kebaikan dan salurkan sedekah terbaik Anda hari ini.</p>
+        
+        <div class="grid-3">
+            <!-- Program 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sembako" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Paket Sembako Dhuafa Banten & Cilegon</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px;">Penyaluran kebutuhan pokok untuk lansia dan dhuafa di wilayah Banten.</p>
+                    <div class="progress-container"><div class="progress-bar" style="width: 65%;"></div></div>
+                    <p style="font-size: 12px; font-weight: bold; text-align: right; margin-bottom: 15px;">Terkumpul: Rp 16.250.000</p>
+                    <button class="btn-donate" onclick="bukaModalDonasi('Sembako Dhuafa Banten')">Donasi Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Program 2 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pendidikan" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Beasiswa Cendekia Mahasiswa</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px;">Bantu adik-adik mahasiswa berprestasi yang terkendala biaya UKT perkuliahan.</p>
+                    <div class="progress-container"><div class="progress-bar" style="width: 40%;"></div></div>
+                    <p style="font-size: 12px; font-weight: bold; text-align: right; margin-bottom: 15px;">Terkumpul: Rp 8.000.000</p>
+                    <button class="btn-donate" onclick="bukaModalDonasi('Beasiswa Cendekia')">Donasi Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Program 3 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Masjid" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Pembangunan Sumur Air & MCK Desa</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px;">Sedekah jariyah pengadaan air bersih untuk wilayah yang mengalami kekeringan ekstrim.</p>
+                    <div class="progress-container"><div class="progress-bar" style="width: 85%;"></div></div>
+                    <p style="font-size: 12px; font-weight: bold; text-align: right; margin-bottom: 15px;">Terkumpul: Rp 45.000.000</p>
+                    <button class="btn-donate" onclick="bukaModalDonasi('Pembangunan Sumur Air')">Donasi Sekarang</button>
+                </div>
+            </div>
+            
+             <!-- Program 4 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Yatim" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Santunan & Biaya Hidup Anak Yatim</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px;">Berikan harapan untuk masa depan anak-anak yatim piatu di panti asuhan.</p>
+                    <div class="progress-container"><div class="progress-bar" style="width: 50%;"></div></div>
+                    <p style="font-size: 12px; font-weight: bold; text-align: right; margin-bottom: 15px;">Terkumpul: Rp 12.000.000</p>
+                    <button class="btn-donate" onclick="bukaModalDonasi('Santunan Anak Yatim')">Donasi Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kalkulator Zakat -->
+    <div id="kalkulator" class="section-container" style="background-color: var(--primary-color); color: white; text-align: center;">
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 10px;">Kalkulator Zakat Penghasilan</h2>
+        <p style="margin-bottom: 40px;">Hitung kewajiban zakat penghasilan/profesi Anda dengan cepat.</p>
+        
+        <div class="kalkulator-box" style="color: var(--text-main);">
+            <div class="input-group">
+                <label>Penghasilan Bulanan (Gaji Pokok + Tunjangan) (Rp):</label>
+                <input type="number" id="pendapatan" value="12000000" placeholder="Contoh: 12000000">
+            </div>
+            <div class="input-group">
+                <label>Pendapatan Lain / Bonus Bulanan (Rp):</label>
+                <input type="number" id="bonus" value="0" placeholder="Contoh: 0">
+            </div>
+            <button class="btn-donate" style="margin-top: 15px;" onclick="hitungZakat()">Hitung Zakat Saya</button>
+            <div id="hasil-zakat" style="margin-top: 20px; padding: 15px; background: #d1fae5; color: #047857; font-weight: bold; border-radius: 8px; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Seksi Tim Pencetus -->
+    <div id="pencetus" class="team-section">
+        <h2 class="section-title">Tim Pencetus AmalHub</h2>
+        <p class="section-subtitle">Diinisiasi oleh pemuda-pemudi yang peduli pada kemanusiaan dan transparansi amal digital.</p>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="https://ui-avatars.com/api/?name=Muhammad+Ihsan+Ramadhan&background=059669&color=fff&size=200" alt="Muhammad Ihsan Ramadhan" class="team-avatar">
+                <div class="team-name">Muhammad Ihsan Ramadhan</div>
+                <div class="team-role">Inisiator & Co-Founder</div>
+            </div>
+            <div class="team-member">
+                <img src="https://ui-avatars.com/api/?name=Dava+Maulana&background=0f172a&color=fff&size=200" alt="Dava Maulana" class="team-avatar">
+                <div class="team-name">Dava Maulana</div>
+                <div class="team-role">Co-Founder</div>
+            </div>
+            <div class="team-member">
+                <img src="https://ui-avatars.com/api/?name=Royan+Juiardi+Wibisono&background=0f172a&color=fff&size=200" alt="Royan Juiardi Wibisono" class="team-avatar">
+                <div class="team-name">Royan Juiardi Wibisono</div>
+                <div class="team-role">Co-Founder</div>
+            </div>
+            <div class="team-member">
+                <img src="https://ui-avatars.com/api/?name=Cindy+Setyo+Palupi&background=fbbf24&color=fff&size=200" alt="Cindy Setyo Palupi" class="team-avatar">
+                <div class="team-name">Cindy Setyo Palupi</div>
+                <div class="team-role">Co-Founder</div>
+            </div>
+            <div class="team-member">
+                <img src="https://ui-avatars.com/api/?name=Niara+Rezky+Aulia&background=fbbf24&color=fff&size=200" alt="Niara Rezky Aulia" class="team-avatar">
+                <div class="team-name">Niara Rezky Aulia</div>
+                <div class="team-role">Co-Founder</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DONASI / ZAKAT ALUR LENGKAP -->
+    <div id="donasiModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupModal()">&times;</span>
+            <h3 id="modalTitle" style="color: var(--primary-color); margin-top: 0; text-align: center; font-size: 24px;">Judul Program</h3>
+            
+            <!-- Step 1: Input Nominal -->
+            <div id="stepNominal">
+                <p style="text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Silakan masukkan nominal yang ingin Anda salurkan.</p>
+                
+                <div class="nominal-options">
+                    <button class="btn-nominal" onclick="setNominal(50000)">Rp 50.000</button>
+                    <button class="btn-nominal" onclick="setNominal(100000)">Rp 100.000</button>
+                    <button class="btn-nominal" onclick="setNominal(500000)">Rp 500.000</button>
+                    <button class="btn-nominal" onclick="setNominal(1000000)">Rp 1.000.000</button>
+                </div>
+                
+                <label style="font-weight: bold; font-size: 14px;">Nominal Lainnya (Rp):</label>
+                <input type="number" id="inputNominal" class="custom-nominal" placeholder="Ketik nominal di sini...">
+                
+                <button class="btn-donate" onclick="lanjutPembayaran()">Lanjut Pembayaran</button>
+            </div>
+
+            <!-- Step 2: Instruksi Pembayaran (Rekening & QRIS) -->
+            <div id="stepPembayaran" style="display: none;">
+                <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 5px;">Total Tagihan:</p>
+                <h2 id="tampilTotal" style="text-align: center; color: var(--primary-color); margin-top: 0; margin-bottom: 20px;">Rp 0</h2>
+                
+                <p style="font-size: 14px; margin-bottom: 10px;">Silakan transfer tepat sesuai nominal ke salah satu rekening atau scan QRIS di bawah ini:</p>
+                
+                <div class="payment-info">
+                    <ul class="bank-list">
+                        <li>
+                            <span><strong>Bank BNI</strong><br><span style="font-size:12px; color:#666;">a.n AmalHub Indonesia</span><br>1234567890</span>
+                            <button class="salin-btn" onclick="alert('Nomor Rekening BNI disalin!')">Salin</button>
+                        </li>
+                        <li>
+                            <span><strong>SeaBank</strong><br><span style="font-size:12px; color:#666;">a.n AmalHub Indonesia</span><br>909090123456</span>
+                            <button class="salin-btn" onclick="alert('Nomor Rekening SeaBank disalin!')">Salin</button>
+                        </li>
+                        <li>
+                            <span><strong>DANA / GoPay / OVO</strong><br><span style="font-size:12px; color:#666;">a.n AmalHub</span><br>0812-XXXX-XXXX</span>
+                            <button class="salin-btn" onclick="alert('Nomor e-Wallet disalin!')">Salin</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="qris-box">
+                    <p style="font-weight: bold; margin-bottom: 10px; font-size: 14px;">Atau Scan QRIS (All Payment)</p>
+                    <!-- GANTI LINK GAMBAR INI DENGAN GAMBAR BARCODE QRIS ASLI ANDA KELAK -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="Scan QRIS AmalHub">
+                </div>
+                
+                <button class="btn-donate" style="margin-top: 20px;" onclick="konfirmasiSelesai()">Saya Sudah Transfer</button>
+            </div>
+            
+            <!-- Step 3: Terima Kasih -->
+            <div id="stepTerimaKasih" style="display: none; text-align: center; padding: 20px 0;">
+                <div style="font-size: 50px; color: var(--primary-color); margin-bottom: 10px;">✅</div>
+                <h3 style="margin-bottom: 10px;">Jazakallah Khairan</h3>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Semoga sedekah/zakat yang dikeluarkan menjadi pembersih harta dan mendatangkan keberkahan.</p>
+                <button class="btn-donate" onclick="tutupModal()">Tutup</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AmalHub Nusantara. Diinisiasi oleh Muhammad Ihsan Ramadhan dkk.</p>
+    </footer>
+
+    <!-- Script Interaktif -->
+    <script>
+        // Logika Modal
+        const modal = document.getElementById("donasiModal");
+        const stepNominal = document.getElementById("stepNominal");
+        const stepPembayaran = document.getElementById("stepPembayaran");
+        const stepTerimaKasih = document.getElementById("stepTerimaKasih");
+        const inputNominal = document.getElementById("inputNominal");
+        const tampilTotal = document.getElementById("tampilTotal");
+        const modalTitle = document.getElementById("modalTitle");
+
+        function bukaModalDonasi(namaProgram) {
+            modalTitle.innerText = namaProgram;
+            inputNominal.value = ""; // Reset input
+            
+            // Reset tampilan ke langkah pertama
+            stepNominal.style.display = "block";
+            stepPembayaran.style.display = "none";
+            stepTerimaKasih.style.display = "none";
+            
+            modal.style.display = "block";
+        }
+
+        function tutupModal() {
+            modal.style.display = "none";
+        }
+
+        function setNominal(angka) {
+            inputNominal.value = angka;
+        }
+
+        function lanjutPembayaran() {
+            let nilai = inputNominal.value;
+            if(nilai === "" || nilai <= 0) {
+                alert("Mohon masukkan nominal yang valid.");
+                return;
+            }
+            
+            // Format angka ke rupiah
+            let formatRupiah = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(nilai);
+            tampilTotal.innerText = formatRupiah;
+            
+            // Pindah step
+            stepNominal.style.display = "none";
+            stepPembayaran.style.display = "block";
+        }
+
+        function konfirmasiSelesai() {
+            // Pindah step
+            stepPembayaran.style.display = "none";
+            stepTerimaKasih.style.display = "block";
+        }
+
+        // Kalkulator Zakat
+        function hitungZakat() {
+            let pendapatan = parseFloat(document.getElementById('pendapatan').value) || 0;
+            let bonus = parseFloat(document.getElementById('bonus').value) || 0;
+            let total = pendapatan + bonus;
+            let batasNishab = 8000000; // Asumsi nishab per bulan
+            let hasilDiv = document.getElementById('hasil-zakat');
+            
+            if (total >= batasNishab) {
+                let wajibZakat = total * 0.025;
+                let formatZakat = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(wajibZakat);
+                hasilDiv.style.display = "block";
+                hasilDiv.innerHTML = "Penghasilan Anda mencapai Nishab.<br>Zakat wajib: <strong>" + formatZakat + "</strong> / bulan.";
+                hasilDiv.style.color = "#047857";
+                hasilDiv.style.backgroundColor = "#d1fae5";
+            } else {
+                hasilDiv.style.display = "block";
+                hasilDiv.innerHTML = "Belum mencapai nishab zakat profesi bulanan.<br>Disarankan untuk bersedekah sunnah.";
+                hasilDiv.style.color = "#b45309";
+                hasilDiv.style.backgroundColor = "#fef3c7";
+            }
+        }
+
+        // Tutup modal jika klik di luar box
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                tutupModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
